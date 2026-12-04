@@ -19,14 +19,7 @@ Returns:
 
 def two_sum(nums: list[int], target: int) -> list[int]:
     """
-    Two Sum.
-
-    Args:
-        nums (list[int]): List of integers (0-indexed)
-        target (int): Target sum
-
-    Returns:
-        list[int]: Indices of the two numbers
+    
     """
     # TODO: implement
     pass
