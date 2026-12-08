@@ -15,14 +15,42 @@ Returns:
 """
 
 def trapping_rain_water(height: list[int]) -> int:
-    """
-    Trapping Rain Water.
+    if height is None or len(height) == 0:
+        return 0
 
-    Args:
-        height (list[int]): Elevation map (0-indexed)
+    n = len(height)
 
-    Returns:
-        int: Total units of trapped water
-    """
-    # TODO: implement
-    pass
+    prefix_max = [0] * n
+    suffix_max = [0] * n
+
+    # Calculate prefix maximums
+    prefix_max[0] = height[0]
+
+    for i in range(1, n):
+        prefix_max[i] = max(height[i], prefix_max[i - 1])
+
+    # Calculate suffix maximums
+    suffix_max[n - 1] = height[n - 1]
+
+    for i in range(n - 2, -1, -1):
+        suffix_max[i] = max(height[i], suffix_max[i + 1])
+
+    # Calculate total trapped water
+    total_water = 0
+
+    for i in range(n):
+        total_water += min(prefix_max[i], suffix_max[i]) - height[i]
+
+    return total_water
+
+
+# Time Complexity: O(n)
+# Three passes through the array:
+# 1. Calculate prefix maximums.
+# 2. Calculate suffix maximums.
+# 3. Calculate total trapped water.
+
+# Space Complexity: O(n)
+# Two additional arrays are created:
+# prefix_max and suffix_max.
+# Each array requires O(n) space.

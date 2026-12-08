@@ -18,8 +18,22 @@ Returns:
 """
 
 def two_sum(nums: list[int], target: int) -> list[int]:
-    """
-    
-    """
-    # TODO: implement
-    pass
+    seen = {}
+
+    for i, num in enumerate(nums):
+        complement = target - num
+
+        if complement in seen:
+            return [seen[complement], i]
+
+        seen[num] = i
+
+    return []
+
+
+# Time Complexity: O(n)
+# Each element is processed once.
+# Dictionary lookup and insertion take O(1) on average.
+
+# Space Complexity: O(n)
+# The dictionary can store up to n elements.
