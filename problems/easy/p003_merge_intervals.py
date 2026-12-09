@@ -15,14 +15,31 @@ Returns:
 """
 
 def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:
-    """
-    Merge Intervals.
+   
+    if not intervals:
+        return []
 
-    Args:
-        intervals (list[list[int]]): List of intervals (0-indexed)
+    # Sort intervals by starting value
+    intervals.sort(key=lambda interval: interval[0])
 
-    Returns:
-        list[list[int]]: Merged intervals
-    """
-    # TODO: implement
-    pass
+    merged = [intervals[0]]
+
+    for current in intervals[1:]:
+        last = merged[-1]
+
+        # Check if current interval overlaps with the last merged interval
+        if current[0] <= last[1]:
+            last[1] = max(last[1], current[1])
+        else:
+            merged.append(current)
+
+    return merged
+
+
+# Time Complexity: O(n log n)
+# Sorting the intervals takes O(n log n).
+# The merging loop takes O(n).
+
+# Space Complexity: O(n)
+# The merged list can contain up to n intervals.
+# Sorting may also require additional space.
