@@ -15,14 +15,19 @@ Returns:
 """
 
 def find_peak_element(nums: list[int]) -> int:
-    """
-    Find Peak Element.
-
-    Args:
-        nums (list[int]): List of integers (0-indexed)
-
-    Returns:
-        int: Index of a peak element
-    """
-    # TODO: implement
-    pass
+    # ans = nums.index(max(nums))
+    # return ans
+    if not nums:
+        raise ValueError("Input array cannot be empty")
+    
+    left, right = 0, len(nums)-1
+    while(left<right):
+        mid = left + (right-left)//2
+        if nums[mid] < nums[mid+1]:
+            left = mid + 1
+        if nums[mid] > nums[mid+1]:
+            right = mid
+        
+    if left == right:
+        return left
+    
