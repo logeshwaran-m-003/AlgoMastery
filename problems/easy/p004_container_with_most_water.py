@@ -15,14 +15,30 @@ Returns:
 """
 
 def container_with_most_water(height: list[int]) -> int:
-    """
-    Container With Most Water.
+    left = 0
+    right = len(height) - 1
 
-    Args:
-        height (list[int]): Heights of lines (0-indexed)
+    max_area = 0
 
-    Returns:
-        int: Maximum area of water container
-    """
-    # TODO: implement
-    pass
+    while left < right:
+        width = right - left
+        current_height = min(height[left], height[right])
+
+        area = width * current_height
+        max_area = max(max_area, area)
+
+        # Move the pointer with the smaller height
+        if height[left] < height[right]:
+            left += 1
+        else:
+            right -= 1
+
+    return max_area
+
+# Time Complexity: O(n)
+# Each pointer moves toward the other pointer.
+# Every element is processed at most once.
+
+# Space Complexity: O(1)
+# Only a fixed number of variables are used.
+# No additional arrays or data structures are created.
