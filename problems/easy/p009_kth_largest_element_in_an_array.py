@@ -14,17 +14,34 @@ Args:
 Returns:
     int: The kth largest element
 """
+import heapq
 
 def kth_largest_element_in_an_array(nums: list[int], k: int) -> int:
-    """
-    Kth Largest Element in an Array.
+    # num_arr = sorted(nums, reverse=True)
+    # return num_arr[k-1]
+    
+    min_heap = []
 
-    Args:
-        nums (list[int]): List of integers (0-indexed)
-        k (int): The kth position (1-indexed)
+    for num in nums:
+        heapq.heappush(min_heap, num)
 
-    Returns:
-        int: The kth largest element
-    """
-    # TODO: implement
-    pass
+        if len(min_heap) > k:
+            heapq.heappop(min_heap)
+
+    return min_heap[0]  
+
+
+'''
+
+Operation	                Complexity
+heappush()	                O(log k)
+heappop()	                O(log k)
+Process all elements	    O(n log k)
+Heap space	                O(k)
+
+Overall:
+- Time: O(n log k)
+- Space: O(k)
+
+'''
+
