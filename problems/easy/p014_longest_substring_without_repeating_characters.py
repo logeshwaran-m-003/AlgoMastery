@@ -13,15 +13,23 @@ Args:
 Returns:
     int: Length of longest substring without repeating characters
 """
-
 def longest_substring_without_repeating_characters(s: str) -> int:
-    """
-    Longest Substring Without Repeating Characters.
+    if len(s) == 0:
+        return 0
 
-    Args:
-        s (str): Input string (0-indexed)
+    seen = set()
 
-    Returns:
-        int: Length of longest substring without repeating characters
-    """
-    pass
+    left = 0
+    right = 0
+    maxlen = 0
+
+    while right < len(s):
+        if s[right] not in seen:
+            seen.add(s[right])
+            maxlen = max(maxlen, right - left + 1)
+            right += 1
+        else:
+            seen.remove(s[left])
+            left += 1
+
+    return maxlen
